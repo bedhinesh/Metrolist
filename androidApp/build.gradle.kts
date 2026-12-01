@@ -302,7 +302,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appLabel"] = "Ungalukaga Pattu"
+            manifestPlaceholders["appLabel"] = "Ungalukaandi Paatu"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -325,7 +325,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "Ungalukaga Pattu (Debug)"
+            manifestPlaceholders["appLabel"] = "Ungalukaandi Paatu (Debug)"
         }
     }
 
