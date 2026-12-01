@@ -1,0 +1,23 @@
+name: Ungalukaandi Paatu APK
+on:
+  push:
+    branches: [ungalukaga-pattu]
+    paths:
+      - '.github/workflows/ungalukaandi-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: ./.github/workflows/reusable-android-build.yml
+    with:
+      variant: debug
+      upload-artifact: true
+      artifact-name: Ungalukaandi-Paatu-debug-apk
+      run-verification: true
+    secrets:
+      GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
+      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
+      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
