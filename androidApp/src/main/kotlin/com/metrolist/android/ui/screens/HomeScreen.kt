@@ -355,7 +355,7 @@ fun HomeScreen(
                             ) {
                                 Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
                                     Text(
-                                        "உங்களுக்காக",
+                                        "உங்களுக்காண்டி",
                                         style = MaterialTheme.typography.headlineLarge,
                                         color = MaterialTheme.colorScheme.primary,
                                     )
