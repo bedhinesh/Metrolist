@@ -20,9 +20,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -64,6 +66,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.LocalStartupPresentation
@@ -344,6 +347,41 @@ fun HomeScreen(
                                 label = { it.title },
                                 modifier = Modifier.padding(top = 1.dp),
                             )
+                        }
+                        item(key = "ungalukaga_brand_and_searches") {
+                            Column(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                                    Text(
+                                        "உங்களுக்காக",
+                                        style = MaterialTheme.typography.headlineLarge,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                    Text(
+                                        "பாட்டு",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Text("தமிழ் பாடல்கள்", style = MaterialTheme.typography.titleMedium)
+                                val tamilMusicSearches = listOf(
+                                    "Latest Tamil Songs" to "latest Tamil songs 2026",
+                                    "Hot Tamil Songs" to "hot trending Tamil songs",
+                                    "Drive Tamil Songs" to "Tamil road trip drive songs",
+                                    "Latest Tamil Love" to "latest Tamil love songs 2026",
+                                    "Workout Tamil Songs" to "Tamil workout motivation songs",
+                                )
+                                tamilMusicSearches.forEach { (label, query) ->
+                                    ListItem(
+                                        headlineContent = { Text(label) },
+                                        modifier = Modifier.clickable {
+                                            onNavigateToBrowse(query, null, label)
+                                        },
+                                    )
+                                }
+                            }
                         }
                         item(key = "wrapped_card") {
                             WrappedHomeCard(
