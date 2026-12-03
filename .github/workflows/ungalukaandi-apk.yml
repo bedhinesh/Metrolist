@@ -2,9 +2,6 @@ name: Ungalukaandi Paatu APK
 on:
   push:
     branches: [ungalukaga-pattu]
-    paths:
-      - '.github/workflows/ungalukaandi-apk.yml'
-      - '.github/workflows/reusable-android-build.yml'
   workflow_dispatch:
 permissions:
   contents: read
