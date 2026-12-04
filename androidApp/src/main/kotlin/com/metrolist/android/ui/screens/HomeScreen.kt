@@ -368,19 +368,19 @@ fun HomeScreen(
                                 Text("தமிழ் பாடல்கள்", style = MaterialTheme.typography.titleMedium)
                                 val tamilMusicSearches =
                                     listOf(
-                                    "Latest Tamil Songs" to "latest Tamil songs 2026",
-                                    "Hot Tamil Songs" to "hot trending Tamil songs",
-                                    "Drive Tamil Songs" to "Tamil road trip drive songs",
-                                    "Latest Tamil Love" to "latest Tamil love songs 2026",
-                                    "Workout Tamil Songs" to "Tamil workout motivation songs",
-                                )
+                                        "Latest Tamil Songs" to "latest Tamil songs 2026",
+                                        "Hot Tamil Songs" to "hot trending Tamil songs",
+                                        "Drive Tamil Songs" to "Tamil road trip drive songs",
+                                        "Latest Tamil Love" to "latest Tamil love songs 2026",
+                                        "Workout Tamil Songs" to "Tamil workout motivation songs",
+                                    )
                                 tamilMusicSearches.forEach { (label, query) ->
                                     ListItem(
                                         headlineContent = { Text(label) },
                                         modifier =
                                             Modifier.clickable {
-                                            onNavigateToBrowse(query, null, label)
-                                        },
+                                                onNavigateToBrowse(query, null, label)
+                                            },
                                     )
                                 }
                             }
